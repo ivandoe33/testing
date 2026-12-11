@@ -1,19 +1,13 @@
-import express from 'express';
-import mongodb from 'mongodb';
-import config from './data';
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const config = require('./data');
 
 const app = express();
 const PORT = 4000;
-const client = mongodb.MongoClient;
-
-client.connect(config.DB, { useNewUrlParser: true }, (err, db) => { 
-    if(err) {
-        console.log('database is not connected')
-    }
-    else {
-        console.log('connected!!')
-    }
-});
+MongoClient.connect(config.DB).then(
+    () => console.log('connected!!'),
+    () => console.log('database is not connected')
+);
 
 app.get('/', (req, res) => {
     res.json("Our build will succeed!");
